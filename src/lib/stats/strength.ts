@@ -77,7 +77,11 @@ function compute(a: Archive, season: string, upTo: number): Omit<StrengthRow, "m
   }
   rows.sort((x, y) => y.power - x.power || y.pointsFor - x.pointsFor);
   rows.forEach((r, i) => (r.rank = i + 1));
-  return rows.map(({ recentPct: _recent, ...r }) => r);
+  return rows.map((r) => {
+    const { recentPct, ...rest } = r;
+    void recentPct;
+    return rest;
+  });
 }
 
 /** Power rankings for a season, as of its last completed regular-season week. */

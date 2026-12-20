@@ -2,6 +2,7 @@ import type { Archive } from "@/lib/archive/types";
 import { benchPoints, draftValues, moveSummary, regularWeeks, tradeResults } from "./managers";
 import { powerRankings } from "./strength";
 import { resultFor } from "./util";
+import { signed } from "@/lib/format";
 
 export type Award = { key: string; title: string; userId: string; stat: string; why: string };
 
@@ -15,9 +16,9 @@ export function seasonAwards(a: Archive, season: string) {
   const mvp = top(rows, (r) => r.pointsFor);
   awards.push({ key: "mvp", title: "MVP", userId: mvp.userId, stat: `${Math.round(mvp.pointsFor).toLocaleString()} pts`, why: "Most points scored this season" });
   const unlucky = top(rows, (r) => -r.luck);
-  awards.push({ key: "unluckiest", title: "Unluckiest", userId: unlucky.userId, stat: `${f1(unlucky.luck)} wins`, why: "Fewest wins compared with how they scored" });
+  awards.push({ key: "unluckiest", title: "Unluckiest", userId: unlucky.userId, stat: `${signed(unlucky.luck)} wins`, why: "Fewest wins compared with how they scored" });
   const lucky = top(rows, (r) => r.luck);
-  awards.push({ key: "horseshoe", title: "Horseshoe", userId: lucky.userId, stat: `+${f1(lucky.luck)} wins`, why: "More wins than the scoring deserved" });
+  awards.push({ key: "horseshoe", title: "Horseshoe", userId: lucky.userId, stat: `${signed(lucky.luck)} wins`, why: "More wins than the scoring deserved" });
 
   const bench = new Map<string, number>();
   for (const tw of regularWeeks(a, season)) bench.set(tw.userId, (bench.get(tw.userId) ?? 0) + benchPoints(a, tw));
@@ -56,7 +57,9 @@ export function seasonAwards(a: Archive, season: string) {
   }
 
   const trades = tradeResults(a).filter((t) => t.season === season && t.sides.length === 2);
-  const toy = top(trades, (t) => Math.abs(t.sides[0].points - t.sides[1].points));
+  const bothPlayers = trades.filter((t) => t.sides.every((s) => s.players.length));
+  const pool = bothPlayers.length ? bothPlayers : trades;
+  const toy = top(pool, (t) => Math.abs(t.sides[0].points - t.sides[1].points));
   const tradeOfYear = toy ? { ...toy, sides: [...toy.sides].sort((x, y) => y.points - x.points) } : null;
   return { awards, tradeOfYear };
 }

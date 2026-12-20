@@ -1,10 +1,8 @@
-import { siteConfig } from "@/site.config";
+import { redirect } from "next/navigation";
+import { getSiteContext } from "@/lib/archive/load";
 
-export default function Home() {
-  return (
-    <main className="mx-auto max-w-[1040px] px-6 py-8">
-      <h1 className="text-[32px] font-bold leading-tight tracking-tight">{siteConfig.siteTitle}</h1>
-      <p className="mt-2 text-muted">Setting up…</p>
-    </main>
-  );
+export default async function Home() {
+  const ctx = await getSiteContext();
+  if (!ctx.mainLeagueId) return <main className="p-8">No Sleeper leagues found for this season.</main>;
+  redirect(`/${ctx.mainLeagueId}/rankings`);
 }

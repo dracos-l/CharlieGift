@@ -9,6 +9,10 @@ export class SleeperError extends Error {
 
 /** One GET against the Sleeper API, with a single retry on rate limits and server errors. */
 export async function sleeperFetch<T>(path: string): Promise<T> {
+  if (process.env.SLEEPER_FIXTURES === "1") {
+    const { fixtureResponse } = await import("./fixture-mode");
+    return fixtureResponse(path) as T;
+  }
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(BASE + path, { headers: { accept: "application/json" } });
     if (res.ok) {
