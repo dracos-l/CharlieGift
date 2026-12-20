@@ -46,12 +46,12 @@ export function seasonAwards(a: Archive, season: string) {
   awards.push({ key: "hawk", title: "Waiver Hawk", userId: hawk.userId, stat: `${hawk.adds} adds`, why: "Most free-agent and waiver pickups" });
 
   // Draft steal: the pick that most beat its slot among players at his position.
-  const steal = top(draftValues(a, season).filter((d) => d.finishRank), (d) => d.value);
-  if (steal && steal.value > 0) {
+  const steal = top(draftValues(a, season).filter((d) => d.classRank && d.draftRank >= 3), (d) => d.value);
+  if (steal && steal.value > 1) {
     awards.push({
       key: "steal", title: "Draft Steal", userId: steal.pick.picked_by,
-      stat: `${steal.pos}${steal.draftRank} → ${steal.pos}${steal.finishRank}`,
-      why: `${a.players[steal.pick.player_id]?.name ?? "A pick"}, round ${steal.pick.round}, drafted as the ${steal.pos}${steal.draftRank} and finished ${steal.pos}${steal.finishRank}`,
+      stat: `${steal.pos}${steal.draftRank} → ${steal.pos}${steal.classRank}`,
+      why: `${a.players[steal.pick.player_id]?.name ?? "A pick"}, round ${steal.pick.round}: drafted as this class's ${steal.pos}${steal.draftRank}, finished ${steal.pos}${steal.classRank}`,
     });
   }
 

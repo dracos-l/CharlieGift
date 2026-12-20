@@ -107,26 +107,42 @@ export function positionalRanks(a: Archive, season: string) {
 }
 
 /**
- * Every pick of a season with where it went among its position (draftRank) and where it finished (finishRank).
- * value = draftRank - finishRank: positive means the player beat his draft slot.
+ * Every pick of a season: where it went among its position in that draft (draftRank), where it finished among
+ * the same draft class (classRank) and among all players (finishRank).
+ * value = draftRank / classRank: above 1 means the player beat his draft slot.
  */
 export function draftValues(a: Archive, season: string) {
   const finish = positionalRanks(a, season);
+  const pts = seasonPlayerPoints(a, season);
   const picks = a.draftPicks.filter((p) => p.season === season).sort((x, y) => x.pick_no - y.pick_no);
+  const posOf = (pid: string, fallback?: string) => a.players[pid]?.pos ?? fallback ?? "";
   const seen = new Map<string, number>();
+  const draftRank = new Map<string, number>();
+  for (const p of picks) {
+    const pos = posOf(p.player_id, p.metadata.position);
+    seen.set(pos, (seen.get(pos) ?? 0) + 1);
+    draftRank.set(p.player_id, seen.get(pos)!);
+  }
+  const classRank = new Map<string, number>();
+  const byPos = new Map<string, string[]>();
+  for (const p of picks) {
+    if (!pts.has(p.player_id)) continue;
+    const pos = posOf(p.player_id, p.metadata.position);
+    byPos.set(pos, [...(byPos.get(pos) ?? []), p.player_id]);
+  }
+  for (const list of byPos.values()) list.sort((x, y) => (pts.get(y) ?? 0) - (pts.get(x) ?? 0)).forEach((pid, i) => classRank.set(pid, i + 1));
   return picks.map((p) => {
-    const pos = a.players[p.player_id]?.pos ?? p.metadata.position ?? "";
-    const draftRank = (seen.get(pos) ?? 0) + 1;
-    seen.set(pos, draftRank);
-    const finishRank = finish.get(p.player_id) ?? null;
-    return { pick: p, pos, draftRank, finishRank, value: finishRank ? draftRank - finishRank : -Infinity };
+    const pos = posOf(p.player_id, p.metadata.position);
+    const dr = draftRank.get(p.player_id)!;
+    const cr = classRank.get(p.player_id) ?? null;
+    return { pick: p, pos, draftRank: dr, classRank: cr, finishRank: finish.get(p.player_id) ?? null, value: cr ? dr / cr : 0 };
   });
 }
 
 /** A drafted player "hit" if he finished inside the starter cutoff at his position that season. */
 export function draftHitRate(a: Archive, userId: string) {
   let picks = 0, hits = 0;
-  let best: { name: string; season: string; round: number; pos: string; finishRank: number; value: number } | null = null;
+  let best: { name: string; season: string; round: number; pos: string; draftRank: number; classRank: number; value: number } | null = null;
   for (const info of a.seasons) {
     const teams = info.teams;
     const superflex = info.rosterPositions.includes("SUPER_FLEX");
@@ -135,8 +151,8 @@ export function draftHitRate(a: Archive, userId: string) {
       if (d.pick.picked_by !== userId) continue;
       picks++;
       if (d.finishRank && d.finishRank <= (cutoff[d.pos] ?? teams)) hits++;
-      if (d.finishRank && (!best || d.value > best.value)) {
-        best = { name: a.players[d.pick.player_id]?.name ?? d.pick.player_id, season: info.season, round: d.pick.round, pos: d.pos, finishRank: d.finishRank, value: d.value };
+      if (d.classRank && (!best || d.value > best.value)) {
+        best = { name: a.players[d.pick.player_id]?.name ?? d.pick.player_id, season: info.season, round: d.pick.round, pos: d.pos, draftRank: d.draftRank, classRank: d.classRank, value: d.value };
       }
     }
   }
