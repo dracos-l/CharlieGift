@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Tip } from "@/components/tip";
 import { SeasonPicker } from "@/components/season-picker";
 import { Card, CardTitle, Empty, PageTitle, Skeleton } from "@/components/ui";
 import { f1, record, signed } from "@/lib/format";
@@ -78,10 +79,10 @@ function RankingsTable({ rows, a, season, me }: { rows: StrengthRow[]; a: Archiv
               <th className={`${th} w-12`}><span className="sr-only">Change since last week</span></th>
               <th className={th}>Team</th>
               <th className={`${th} text-right`}>Record</th>
-              <th className={`${th} text-right`}>All-play</th>
+              <th className={`${th} text-right`}><Tip tip={"Your record if you'd played every team every week. It strips out the luck of who you happened to face."}>All-play</Tip></th>
               <th className={`${th} text-right`}>Pts/wk</th>
-              <th className={`${th} w-[200px] pl-6`}>Power</th>
-              <th className={`${th} pr-3 text-right`}>Luck</th>
+              <th className={`${th} w-[200px] pl-6`}><Tip tip="0–100 strength score: 50% all-play win rate, 30% points per week, 20% all-play over the last 3 weeks." align="left">Power</Tip></th>
+              <th className={`${th} pr-3 text-right`}><Tip tip="Actual wins minus the wins your all-play rate predicts. Plus means you won more than your scoring deserved." align="right">Luck</Tip></th>
             </tr>
           </thead>
           <tbody>

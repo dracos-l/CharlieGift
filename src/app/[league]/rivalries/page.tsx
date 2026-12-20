@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Tip } from "@/components/tip";
 import { Card, PageTitle, Skeleton } from "@/components/ui";
 import { f1, record, signed } from "@/lib/format";
 import { loadLeague } from "@/lib/league";
@@ -26,15 +27,15 @@ async function Rivalries({ params }: PageProps<"/[league]/rivalries">) {
       <PageTitle title="Rivalries" subtitle="All-time head-to-head, regular season and playoffs · read across a row" />
       <section aria-label="Rivalry highlights" className="grid gap-4 md:grid-cols-3">
         <Card className="flex flex-col gap-1 px-6 py-5">
-          <span className="text-sm text-muted">Nemesis</span>
+          <span className="text-sm text-muted"><Tip tip="The opponent Charlie has the worst all-time record against, with at least 3 games played." align="left">Nemesis</Tip></span>
           {nemesis ? <><span className="mt-1 text-xl font-bold">@{managerName(a, nemesis.opp)}</span><span>{record(nemesis.wins, nemesis.losses, nemesis.ties)} against them, {signed((nemesis.pointsFor - nemesis.pointsAgainst) / nemesis.games)} points a game</span></> : <span className="text-muted">Not enough games yet</span>}
         </Card>
         <Card className="flex flex-col gap-1 px-6 py-5">
-          <span className="text-sm text-muted">Favourite opponent</span>
+          <span className="text-sm text-muted"><Tip tip="The opponent Charlie has the best all-time record against, with at least 3 games played." align="left">Favourite opponent</Tip></span>
           {favourite ? <><span className="mt-1 text-xl font-bold">@{managerName(a, favourite.opp)}</span><span>{record(favourite.wins, favourite.losses, favourite.ties)}, by {f1((favourite.pointsFor - favourite.pointsAgainst) / favourite.games)} a game</span></> : <span className="text-muted">Not enough games yet</span>}
         </Card>
         <Card className="flex flex-col gap-1 px-6 py-5">
-          <span className="text-sm text-muted">Closest series in the league</span>
+          <span className="text-sm text-muted"><Tip tip="Any two managers with an even record (3+ games) and the smallest gap in total points between them." align="left">Closest series in the league</Tip></span>
           {closest ? <><span className="mt-1 text-xl font-bold">@{managerName(a, closest.a)} vs @{managerName(a, closest.b)}</span><span>{closest.wins}–{closest.wins}, {f1(closest.gap)} points apart in total</span></> : <span className="text-muted">No even series yet</span>}
         </Card>
       </section>

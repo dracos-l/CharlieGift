@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Tip } from "@/components/tip";
 import { TradeCard } from "@/components/trade-card";
 import { Card, Empty, PageTitle, Skeleton } from "@/components/ui";
 import { int, signedInt } from "@/lib/format";
@@ -45,9 +46,9 @@ async function Trades({ params, searchParams }: PageProps<"/[league]/trades">) {
                 <tr className="border-b border-control text-left text-xs uppercase tracking-[0.6px] text-muted">
                   <th className="py-3 pl-3 font-semibold">Manager</th>
                   <th className="py-3 text-right font-semibold">Trades</th>
-                  <th className="py-3 text-right font-semibold">Won</th>
-                  <th className="py-3 text-right font-semibold">Value net</th>
-                  <th className="hidden py-3 pr-3 text-right font-semibold sm:table-cell">Points net</th>
+                  <th className="py-3 text-right font-semibold"><Tip tip="Trades where this manager's side is worth more today, by more than 10%.">Won</Tip></th>
+                  <th className="py-3 text-right font-semibold"><Tip tip="Dynasty value received minus value given, across every trade, valued today." align="right">Value net</Tip></th>
+                  <th className="hidden py-3 pr-3 text-right font-semibold sm:table-cell"><Tip tip="Points scored as starters by the players received minus the players given up, after each trade." align="right">Points net</Tip></th>
                 </tr>
               </thead>
               <tbody>

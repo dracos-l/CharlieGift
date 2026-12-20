@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Tip } from "@/components/tip";
 import { Card, CardTitle, Skeleton } from "@/components/ui";
 import { f1, int, ordinal, record, signed, signedInt } from "@/lib/format";
 import { loadLeague } from "@/lib/league";
@@ -42,9 +43,9 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
   const first = m.seasons.slice().sort()[0];
   const playoffSeasons = cards.filter((c) => c.complete);
 
-  const kv = (k: string, v: React.ReactNode) => (
+  const kv = (k: string, v: React.ReactNode, tip?: string) => (
     <div key={k} className="flex justify-between gap-4 border-t border-hairline py-3 text-[15px]">
-      <span className="text-muted">{k}</span><span className="text-right">{v}</span>
+      <span className="text-muted">{tip ? <Tip tip={tip} align="left">{k}</Tip> : k}</span><span className="text-right">{v}</span>
     </div>
   );
   const gameLine = (x: typeof hl.best) => (x ? `${f1(x.r.me)} · ${x.g.season} wk ${x.g.week} vs @${managerName(a, x.r.opp)}` : "–");
@@ -71,9 +72,9 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
               ["Titles", String(row.titles)],
               ["Playoffs", `${row.playoffs} of ${playoffSeasons.length}`],
               ["Record", record(row.wins, row.losses, row.ties)],
-              ["All-time rank", `${ordinal(rank)} of ${career.length}`],
-            ].map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-0.5"><dt className="text-xs text-muted">{k}</dt><dd className="text-2xl font-bold">{v}</dd></div>
+              ["All-time rank", `${ordinal(rank)} of ${career.length}`, "Same order as the Record book: titles first, then win %."],
+            ].map(([k, v, tip]) => (
+              <div key={k} className="flex flex-col gap-0.5"><dt className="text-xs text-muted">{tip ? <Tip tip={tip} align="right">{k}</Tip> : k}</dt><dd className="text-2xl font-bold">{v}</dd></div>
             ))}
           </dl>
         )}
@@ -108,17 +109,17 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
             {kv("Worst week", gameLine(hl.worst))}
             {kv("Biggest win", hl.bigWin ? `${signed(hl.bigWin.r.me - hl.bigWin.r.them)} vs @${managerName(a, hl.bigWin.r.opp)}` : "–")}
             {kv("Toughest loss", hl.tough ? `${f1(hl.tough.r.me)} and still lost · ${hl.tough.g.season} wk ${hl.tough.g.week}` : "–")}
-            {kv("Points left on the bench", `${int(hl.benchTotal)} career · ${f1(hl.benchPerWeek)} a week`)}
+            {kv("Points left on the bench", `${int(hl.benchTotal)} career · ${f1(hl.benchPerWeek)} a week`, "Best possible lineup from the players he had each week, minus what he actually scored. Regular season only.")}
           </div>
         </Card>
         <Card label="Drafts and trades" className="px-7 py-5">
           <CardTitle>Drafts and trades</CardTitle>
           <div className="mt-2">
             {kv("Trades made", trades.count ? <Link href={`/${league}/trades?manager=${user}`} className="text-accent underline-offset-2 hover:underline">{trades.count} · won {trades.wins} <span aria-hidden>→</span></Link> : "0")}
-            {kv("Trade value net", trades.count && values.available ? <>{signedInt(trades.value)} <a href={RA_ATTRIBUTION.url} className="text-xs text-muted underline">RosterAudit</a></> : "–")}
-            {kv("Trade points net", trades.count ? `${signedInt(trades.points)} as starters since` : "–")}
-            {kv("Best pick", draft.best ? `${draft.best.name} · ${draft.best.season} round ${draft.best.round}` : "–")}
-            {kv("Draft hit rate", draft.picks ? `${Math.round((draft.hits / draft.picks) * 100)}% of ${draft.picks} picks became starters` : "–")}
+            {kv("Trade value net", trades.count && values.available ? <>{signedInt(trades.value)} <a href={RA_ATTRIBUTION.url} className="text-xs text-muted underline">RosterAudit</a></> : "–", "Dynasty value of everything he received minus everything he gave, valued today. Used picks count as the player drafted.")}
+            {kv("Trade points net", trades.count ? `${signedInt(trades.points)} as starters since` : "–", "Points the players he received scored in his starting lineup after each trade, minus the same for the players he gave up.")}
+            {kv("Best pick", draft.best ? `${draft.best.name} · ${draft.best.season} round ${draft.best.round}` : "–", "The pick that most outplayed its draft slot compared with the rest of that draft class at his position.")}
+            {kv("Draft hit rate", draft.picks ? `${Math.round((draft.hits / draft.picks) * 100)}% of ${draft.picks} picks became starters` : "–", "Picks who finished that season inside starter range at their position: top 24 QB (superflex), 30 RB, 42 WR or 14 TE in a 12-team league.")}
             {kv("Waiver adds", `${moves.adds} · $${moves.faab} FAAB spent`)}
           </div>
         </Card>

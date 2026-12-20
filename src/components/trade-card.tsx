@@ -1,3 +1,4 @@
+import { Tip } from "@/components/tip";
 import Link from "next/link";
 import type { Archive } from "@/lib/archive/types";
 import { int } from "@/lib/format";
@@ -33,7 +34,7 @@ function Asset({ x, a, league }: { x: TradeAsset; a: Archive; league: string }) 
         {x.became ? (
           <span className="block pl-9 text-sm text-muted">became <span className="text-ink-2">{x.became.name}</span> ({x.became.pos}, pick {x.became.slot})</span>
         ) : (
-          <span className="block pl-9 text-sm text-muted">not drafted yet · valued as {article(x.tier)} {x.tier} {roundName(x.round)}</span>
+          <span className="block pl-9 text-sm text-muted">not drafted yet · <Tip tip="Early, mid or late is estimated from the original team's current power rank: bottom third early, top third late. Picks two or more years out count as mid." align="left">valued as {article(x.tier)} {x.tier} {roundName(x.round)}</Tip></span>
         )}
       </span>
       <span className="shrink-0 text-sm text-muted">{x.value ? int(x.value) : "–"}</span>
@@ -52,7 +53,7 @@ export function TradeCard({ trade: t, a, me, league }: { trade: Trade; a: Archiv
         <span className="text-muted">{date(t.created)} · {t.season} week {t.week}</span>
         {valued && (
           <span className={t.winnerId ? "font-semibold" : "text-muted"}>
-            {t.winnerId ? <>@{managerName(a, t.winnerId)} won by {int(t.valueGap)}</> : "About even"}
+            <Tip tip="The gap in value today between the two sides. Within 10% counts as about even." align="right">{t.winnerId ? <>@{managerName(a, t.winnerId)} won by {int(t.valueGap)}</> : "About even"}</Tip>
           </span>
         )}
       </div>
@@ -70,8 +71,8 @@ export function TradeCard({ trade: t, a, me, league }: { trade: Trade; a: Archiv
                 {s.received.length ? s.received.map((x, i) => <Asset key={i} x={x} a={a} league={league} />) : <li className="py-1.5 text-muted">Nothing recorded in Sleeper</li>}
               </ul>
               <dl className="mt-1 grid grid-cols-2 gap-2 border-t border-hairline pt-3">
-                <div><dt className="text-xs text-muted">Value today</dt><dd className={`text-xl font-bold ${won ? "text-accent" : ""}`}>{valued ? int(s.value) : "–"}</dd></div>
-                <div><dt className="text-xs text-muted">Points since, as starters</dt><dd className="text-xl font-bold">{int(s.points)}</dd></div>
+                <div><dt className="text-xs text-muted"><Tip tip="RosterAudit dynasty value on a 0–10,000 scale, as of today. Used picks count as the player drafted with them." align="left">Value today</Tip></dt><dd className={`text-xl font-bold ${won ? "text-accent" : ""}`}>{valued ? int(s.value) : "–"}</dd></div>
+                <div><dt className="text-xs text-muted"><Tip tip="Points these players scored in this manager's starting lineup from the trade onward, across later seasons too." align="left">Points since, as starters</Tip></dt><dd className="text-xl font-bold">{int(s.points)}</dd></div>
               </dl>
             </div>
           );

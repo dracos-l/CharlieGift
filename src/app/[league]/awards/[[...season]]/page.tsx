@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Tip } from "@/components/tip";
 import { SeasonPicker } from "@/components/season-picker";
 import { Card, Empty, PageTitle, Skeleton } from "@/components/ui";
 import { loadLeague } from "@/lib/league";
@@ -44,7 +45,7 @@ async function Awards({ params }: PageProps<"/[league]/awards/[[...season]]">) {
               <Card key={x.key} className={`flex flex-col gap-1.5 px-6 py-5 ${mine ? "outline outline-1 outline-accent" : ""}`}>
                 <span className="text-xs font-semibold uppercase tracking-[0.6px] text-muted">{x.title}</span>
                 <span className={`text-lg font-bold ${mine ? "text-accent" : ""}`}>@{managerName(a, x.userId)}</span>
-                <span className="text-2xl font-bold">{x.stat}</span>
+                <span className="text-2xl font-bold">{x.key === "boom" || x.key === "steady" ? <Tip tip="Standard deviation of weekly scores: how far a typical week lands from this team's average." align="left">{x.stat}</Tip> : x.stat}</span>
                 <span className="text-sm leading-snug text-muted">{x.why}</span>
               </Card>
             );
