@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Charlie's Almanac
 
-## Getting Started
+A holiday-gift website for Charlie's Sleeper fantasy leagues: power rankings, an all-time record book,
+head-to-head rivalries, manager profiles and season awards. Live scores stay in the Sleeper app; this site
+answers the questions Sleeper doesn't.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components), Tailwind CSS 4 and the free, read-only
+[Sleeper API](https://docs.sleeper.com). Deployed on Vercel.
+
+## Pages
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Redirects to the home league's Rankings |
+| `/[league]/rankings/[season?]` | Power rankings, luck chart, weekly scoring ranges |
+| `/[league]/records` | Single-game records, all-time standings, champions |
+| `/[league]/rivalries` | Nemesis, favourite opponent, head-to-head grid |
+| `/[league]/managers/[user]` | Career profile for any manager |
+| `/[league]/awards/[season?]` | Nine computed awards and the trade of the year |
+
+## Changing who it's for
+
+Edit `src/site.config.ts` (or set the matching environment variables in Vercel):
+
+- `sleeperUsername` / `SLEEPER_USERNAME`
+- `mainLeagueName` / `MAIN_LEAGUE_NAME`: the league `/` opens, matched by name
+- `siteTitle` / `NEXT_PUBLIC_SITE_TITLE`
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # live Sleeper data
+npm run dev:fixtures   # offline, from the saved snapshot in fixtures/
+npm test               # stats tests against the snapshot
+npm run snapshot       # refresh fixtures/ (needs internet)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The **Snapshot Sleeper data** GitHub Action can also refresh `fixtures/`: run it from the Actions tab.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How the numbers work
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **All-play record:** each week, a win against every team you outscored.
+- **Luck:** actual wins minus the wins your all-play rate predicts.
+- **Power:** 50% all-play win rate + 30% points per week (scaled across the league) + 20% all-play over the last 3 weeks.
+- **Bench points:** best possible lineup from the players you had, minus what you scored.
+- **Draft steal:** where a player was drafted among his position in that draft class versus where he finished.
+- **Trade net points:** points the players you received scored as your starters after the trade, minus the same for what you gave up.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Finished seasons are cached for a year (they never change); the current season refreshes every 15 minutes, and
+Sleeper's 5 MB players file at most once a day, as Sleeper asks.
