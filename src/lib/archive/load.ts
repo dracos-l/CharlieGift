@@ -43,5 +43,14 @@ export async function getArchive(leagueId: string): Promise<Archive | null> {
     const prev: string | null = league.previous_league_id;
     league = prev && prev !== "0" ? await getLeague(prev) : null;
   }
-  return buildArchive(raw, players, { currentSeason: state.season, currentWeek: state.week });
+  // Keep only players this league has used, so the cached archive stays small.
+  const used = new Set<string>();
+  for (const s of raw) {
+    for (const r of s.rosters) for (const p of r.players ?? []) used.add(p);
+    for (const list of Object.values(s.matchups)) for (const m of list) for (const p of m.players ?? []) used.add(p);
+    for (const list of Object.values(s.draftPicks)) for (const p of list) used.add(p.player_id);
+    for (const list of Object.values(s.transactions)) for (const t of list) for (const p of Object.keys(t.adds ?? {})) used.add(p);
+  }
+  const slim = Object.fromEntries([...used].map((id) => [id, players[id] ?? { name: id, pos: "DEF", team: id, positions: ["DEF"] }]));
+  return buildArchive(raw, slim, { currentSeason: state.season, currentWeek: state.week });
 }
