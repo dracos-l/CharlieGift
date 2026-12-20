@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Card, CardTitle, Skeleton } from "@/components/ui";
-import { f1, int, ordinal, record, signed } from "@/lib/format";
+import { f1, int, ordinal, record, signed, signedInt } from "@/lib/format";
 import { loadLeague } from "@/lib/league";
-import { draftHitRate, highsAndLows, mostStarted, moveSummary, seasonCards, tradeSummary } from "@/lib/stats/managers";
+import { draftHitRate, highsAndLows, mostStarted, moveSummary, seasonCards } from "@/lib/stats/managers";
+import { leagueTrades, tradeLedger } from "@/lib/stats/trades";
+import { getDynastyValues, RA_ATTRIBUTION } from "@/lib/values/rosteraudit";
 import { careerStandings } from "@/lib/stats/records";
 import { managerName, teamName } from "@/lib/stats/util";
 
@@ -17,7 +19,7 @@ export default function Page(props: PageProps<"/[league]/managers/[user]">) {
 
 async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
   const { league, user } = await params;
-  const { archive: a, me } = await loadLeague(league);
+  const [{ archive: a, me }, values] = await Promise.all([loadLeague(league), getDynastyValues()]);
   const m = a.managers[user];
   if (!m) notFound();
   const career = careerStandings(a);
@@ -25,7 +27,7 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
   const rank = career.findIndex((r) => r.userId === user) + 1;
   const cards = seasonCards(a, user);
   const hl = highsAndLows(a, user);
-  const trades = tradeSummary(a, user);
+  const trades = tradeLedger(leagueTrades(a, values), user);
   const moves = moveSummary(a, user);
   const draft = draftHitRate(a, user);
   const loyal = mostStarted(a, user);
@@ -42,10 +44,10 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
 
   return (
     <>
-      <nav aria-label="Managers" className="flex flex-wrap gap-2">
+      <nav aria-label="Managers" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {career.filter((r) => r.active).map((r) => (
           <Link key={r.userId} href={`/${league}/managers/${r.userId}`} aria-current={r.userId === user ? "page" : undefined}
-            className={`rounded-full border px-3 py-2 text-sm ${r.userId === user ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2 hover:border-faint"}`}>
+            className={`shrink-0 rounded-full border px-3 py-2 text-sm ${r.userId === user ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2 hover:border-faint"}`}>
             @{managerName(a, r.userId)}
           </Link>
         ))}
@@ -105,8 +107,9 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
         <Card label="Drafts and trades" className="px-7 py-5">
           <CardTitle>Drafts and trades</CardTitle>
           <div className="mt-2">
-            {kv("Trades made", String(trades.count))}
-            {kv("Trade net points", trades.count ? `${signed(trades.net, 0)} for him after the deals` : "–")}
+            {kv("Trades made", trades.count ? <Link href={`/${league}/trades?manager=${user}`} className="text-accent underline-offset-2 hover:underline">{trades.count} · won {trades.wins} <span aria-hidden>→</span></Link> : "0")}
+            {kv("Trade value net", trades.count && values.available ? <>{signedInt(trades.value)} <a href={RA_ATTRIBUTION.url} className="text-xs text-muted underline">RosterAudit</a></> : "–")}
+            {kv("Trade points net", trades.count ? `${signedInt(trades.points)} as starters since` : "–")}
             {kv("Best pick", draft.best ? `${draft.best.name} · ${draft.best.season} round ${draft.best.round}` : "–")}
             {kv("Draft hit rate", draft.picks ? `${Math.round((draft.hits / draft.picks) * 100)}% of ${draft.picks} picks became starters` : "–")}
             {kv("Waiver adds", `${moves.adds} · $${moves.faab} FAAB spent`)}

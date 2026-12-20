@@ -86,6 +86,7 @@ export type Archive = {
   finishes: SeasonFinish[];
   transactions: (Transaction & { season: string })[];
   draftPicks: (DraftPick & { season: string })[];
+  drafts: (Draft & { season: string })[];
   tradedPicks: TradedPick[];
   players: Record<string, Player>;
 };

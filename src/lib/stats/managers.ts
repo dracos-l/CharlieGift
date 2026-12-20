@@ -41,38 +41,6 @@ export function mostStarted(a: Archive, userId: string, limit = 5) {
     .slice(0, limit);
 }
 
-/** Points each side of a trade scored as starters for its new team, from the trade week to season end. */
-export function tradeResults(a: Archive) {
-  return a.transactions
-    .filter((t) => t.type === "trade")
-    .map((t) => {
-      const info = a.seasons.find((s) => s.season === t.season);
-      const owner = (rid: number) => info?.rosterOwner[rid];
-      const sides = t.roster_ids.map((rid) => {
-        const userId = owner(rid) ?? "";
-        const got = Object.entries(t.adds ?? {}).filter(([, to]) => to === rid).map(([pid]) => pid);
-        const picks = t.draft_picks.filter((p) => p.owner_id === rid);
-        const points = sum(
-          a.weeks
-            .filter((tw) => tw.season === t.season && tw.userId === userId && tw.week >= (t.week ?? t.leg))
-            .flatMap((tw) => tw.starters.map((pid, i) => (got.includes(pid) ? tw.startersPoints[i] ?? 0 : 0))),
-        );
-        return { userId, players: got.map((pid) => a.players[pid]?.name ?? pid), picks, points };
-      });
-      return { id: t.transaction_id, season: t.season, week: t.week ?? t.leg, sides };
-    });
-}
-
-export function tradeSummary(a: Archive, userId: string) {
-  const trades = tradeResults(a).filter((t) => t.sides.some((s) => s.userId === userId));
-  const net = sum(trades.map((t) => {
-    const me = t.sides.find((s) => s.userId === userId)!;
-    const others = sum(t.sides.filter((s) => s.userId !== userId).map((s) => s.points));
-    return me.points - others;
-  }));
-  return { count: trades.length, net };
-}
-
 export function moveSummary(a: Archive, userId: string) {
   let adds = 0, faab = 0;
   for (const t of a.transactions) {

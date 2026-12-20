@@ -19,6 +19,7 @@ export function buildArchive(
   const finishes: SeasonFinish[] = [];
   const transactions: Archive["transactions"] = [];
   const draftPicks: Archive["draftPicks"] = [];
+  const drafts: Archive["drafts"] = [];
 
   for (const s of raw) {
     const { league } = s;
@@ -117,6 +118,7 @@ export function buildArchive(
       for (const t of list) if (t.status === "complete") transactions.push({ ...t, week: Number(week), season });
     }
     for (const list of Object.values(s.draftPicks)) for (const p of list) draftPicks.push({ ...p, season });
+    for (const d of s.drafts) drafts.push({ ...d, season });
 
     seasons.push({
       season, leagueId: league.league_id, name: league.name, status: league.status, teams: league.total_rosters,
@@ -129,7 +131,7 @@ export function buildArchive(
   return {
     leagueId: seasons[0]?.leagueId ?? "",
     name: seasons[0]?.name ?? "",
-    seasons, managers, weeks, games, finishes, transactions, draftPicks,
+    seasons, managers, weeks, games, finishes, transactions, draftPicks, drafts,
     tradedPicks: raw.find((r) => r.league.season === seasons[0]?.season)?.tradedPicks ?? [],
     players,
   };

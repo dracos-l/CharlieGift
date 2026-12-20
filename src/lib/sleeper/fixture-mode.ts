@@ -23,6 +23,13 @@ export function fixtureResponse(path: string): unknown {
       return [id, { player_id: id, full_name: q.name, first_name: null, last_name: null, position: q.pos, team: q.team, fantasy_positions: q.positions }];
     }));
   }
+  if ((m = path.match(/^\/draft\/(\d+)$/))) {
+    for (const s of index) {
+      const d = (read("history", s.season, "drafts.json") ?? []).find((x: { draft_id: string }) => x.draft_id === m![1]);
+      if (d) return d;
+    }
+    return null;
+  }
   if ((m = path.match(/^\/draft\/(\d+)\/picks$/))) {
     for (const s of index) {
       const picks = read("history", s.season, "draft_picks.json");

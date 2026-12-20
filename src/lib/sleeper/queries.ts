@@ -63,9 +63,11 @@ async function fetchSeason(leagueId: string, maxWeek: number): Promise<RawSeason
     if (m[i]?.length) matchups[w] = m[i];
     if (t[i]?.length) transactions[w] = t[i];
   });
+  // The league's draft list omits slot_to_roster_id, which ties traded picks to the player drafted.
+  const detailed = await Promise.all((drafts ?? []).map(async (d) => ({ ...d, ...(await sleeperFetch<Draft>(`/draft/${d.draft_id}`)) })));
   const draftPicks: RawSeason["draftPicks"] = {};
-  for (const d of drafts ?? []) draftPicks[d.draft_id] = await sleeperFetch<DraftPick[]>(`/draft/${d.draft_id}/picks`);
-  return { league, users, rosters, matchups, winners: winners ?? [], losers: losers ?? [], transactions, tradedPicks, drafts: drafts ?? [], draftPicks };
+  for (const d of detailed) draftPicks[d.draft_id] = await sleeperFetch<DraftPick[]>(`/draft/${d.draft_id}/picks`);
+  return { league, users, rosters, matchups, winners: winners ?? [], losers: losers ?? [], transactions, tradedPicks, drafts: detailed, draftPicks };
 }
 
 /** A finished season never changes, so it is cached for a year. */

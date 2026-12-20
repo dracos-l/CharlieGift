@@ -8,6 +8,7 @@ const TABS = [
   { slug: "records", label: "Records" },
   { slug: "rivalries", label: "Rivalries" },
   { slug: "managers", label: "Managers" },
+  { slug: "trades", label: "Trades" },
   { slug: "awards", label: "Awards" },
 ];
 
@@ -40,7 +41,7 @@ export function Tabs() {
 export function BottomTabs() {
   const { leagueId, tab } = useTab();
   return (
-    <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-line bg-surface px-1 pt-1.5 pb-[max(env(safe-area-inset-bottom),12px)] md:hidden">
+    <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-6 border-t border-line bg-surface px-1 pt-1.5 pb-[max(env(safe-area-inset-bottom),12px)] md:hidden">
       {TABS.map((t) => {
         const active = t.slug === tab;
         return (
@@ -48,7 +49,7 @@ export function BottomTabs() {
             key={t.slug}
             href={`/${leagueId}/${t.slug}`}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-11 items-center justify-center text-xs ${active ? "font-semibold text-accent" : "text-muted"}`}
+            className={`flex min-h-11 items-center justify-center text-[11px] ${active ? "font-semibold text-accent" : "text-muted"}`}
           >
             {t.label}
           </Link>

@@ -1,5 +1,6 @@
 import type { Archive } from "@/lib/archive/types";
-import { benchPoints, draftValues, moveSummary, regularWeeks, tradeResults } from "./managers";
+import { benchPoints, draftValues, moveSummary, regularWeeks } from "./managers";
+import type { Trade } from "./trades";
 import { powerRankings } from "./strength";
 import { resultFor } from "./util";
 import { signed } from "@/lib/format";
@@ -8,7 +9,7 @@ export type Award = { key: string; title: string; userId: string; stat: string; 
 
 const top = <T,>(xs: T[], f: (x: T) => number) => [...xs].sort((x, y) => f(y) - f(x))[0];
 
-export function seasonAwards(a: Archive, season: string) {
+export function seasonAwards(a: Archive, season: string, trades: Trade[] = []) {
   const { rows } = powerRankings(a, season);
   if (!rows.length) return { awards: [] as Award[], tradeOfYear: null };
   const f1 = (n: number) => n.toFixed(1);
@@ -56,10 +57,7 @@ export function seasonAwards(a: Archive, season: string) {
     });
   }
 
-  const trades = tradeResults(a).filter((t) => t.season === season && t.sides.length === 2);
-  const bothPlayers = trades.filter((t) => t.sides.every((s) => s.players.length));
-  const pool = bothPlayers.length ? bothPlayers : trades;
-  const toy = top(pool, (t) => Math.abs(t.sides[0].points - t.sides[1].points));
-  const tradeOfYear = toy ? { ...toy, sides: [...toy.sides].sort((x, y) => y.points - x.points) } : null;
+  // Trade of the year: the most lopsided deal by today's dynasty value (picks counted as the players they became).
+  const tradeOfYear = top(trades.filter((t) => t.season === season && t.sides.length >= 2), (t) => t.valueGap) ?? null;
   return { awards, tradeOfYear };
 }

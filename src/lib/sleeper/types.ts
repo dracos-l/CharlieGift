@@ -121,6 +121,8 @@ export type Draft = {
   type: string;
   status: string;
   settings: { rounds: number; teams: number; [key: string]: number };
+  /** Draft slot -> original roster id. Only on GET /draft/<id>. */
+  slot_to_roster_id?: Record<string, number> | null;
 };
 
 export type DraftPick = {
