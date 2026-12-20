@@ -4,7 +4,10 @@ import type { CSSProperties } from "react";
 import { siteConfig } from "@/site.config";
 import "./globals.css";
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: siteConfig.siteTitle, template: `%s · ${siteConfig.siteTitle}` },
   description: "Rankings, records, rivalries and awards for our fantasy leagues.",
 };

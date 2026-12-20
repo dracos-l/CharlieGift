@@ -15,7 +15,7 @@ export type SiteContext = {
 
 /** The site owner, their leagues this season, and which one is home. */
 export async function getSiteContext(): Promise<SiteContext> {
-  "use cache";
+  "use cache: remote";
   cacheLife("season");
   const [state, user] = await Promise.all([getNflState(), getUser(siteConfig.sleeperUsername)]);
   if (!user) throw new Error(`Sleeper user "${siteConfig.sleeperUsername}" not found`);
@@ -29,20 +29,28 @@ export async function getSiteContext(): Promise<SiteContext> {
   return { userId: user.user_id, season: state.league_season, week: state.week, leagues, mainLeagueId: main?.league_id ?? null };
 }
 
-/** Every season of a league, following previous_league_id back (up to 10 seasons). */
+/**
+ * Every season of a league, following previous_league_id back (up to 10 seasons).
+ * Built in memory from the remotely cached seasons: cheap to rebuild, too big (and growing) for one cache item.
+ */
 export async function getArchive(leagueId: string): Promise<Archive | null> {
   "use cache";
   cacheLife("season");
   const [state, first, players] = await Promise.all([getNflState(), getLeague(leagueId), getPlayers()]);
   if (!first) return null;
-  const raw: RawSeason[] = [];
+  // Walk the season chain first (one small call each), then load every season in parallel.
+  const chain: League[] = [];
   let league: League | null = first;
   for (let i = 0; league && i < 10; i++) {
-    const current = league.season === state.season && league.status !== "complete";
-    raw.push(current ? await getCurrentSeason(league.league_id, state.week) : await getPastSeason(league.league_id));
+    chain.push(league);
     const prev: string | null = league.previous_league_id;
     league = prev && prev !== "0" ? await getLeague(prev) : null;
   }
+  const raw: RawSeason[] = await Promise.all(
+    chain.map((l) =>
+      l.season === state.season && l.status !== "complete" ? getCurrentSeason(l.league_id, state.week) : getPastSeason(l.league_id),
+    ),
+  );
   // Keep only players this league has used, so the cached archive stays small.
   const used = new Set<string>();
   for (const s of raw) {

@@ -4,38 +4,39 @@ import { sleeperFetch } from "./client";
 import type { BracketMatch, Draft, DraftPick, League, LeagueUser, Matchup, NflState, Player, RawPlayer, Roster, TradedPick, Transaction, User } from "./types";
 
 export async function getNflState() {
-  "use cache";
+  "use cache: remote";
   cacheLife("season");
   return sleeperFetch<NflState>("/state/nfl");
 }
 
 export async function getUser(username: string) {
-  "use cache";
+  "use cache: remote";
   cacheLife("daily");
   return sleeperFetch<User | null>(`/user/${username}`);
 }
 
 export async function getUserLeagues(userId: string, season: string) {
-  "use cache";
+  "use cache: remote";
   cacheLife("season");
   return (await sleeperFetch<League[] | null>(`/user/${userId}/leagues/nfl/${season}`)) ?? [];
 }
 
 export async function getLeague(leagueId: string) {
-  "use cache";
+  "use cache: remote";
   cacheLife("season");
   return sleeperFetch<League | null>(`/league/${leagueId}`);
 }
 
 /** Slim map of every NFL player. Fetched at most once a day, as Sleeper asks. */
 export async function getPlayers(): Promise<Record<string, Player>> {
-  "use cache";
+  "use cache: remote";
   cacheLife("daily");
   cacheTag("players");
   const all = await sleeperFetch<Record<string, RawPlayer>>("/players/nfl");
   const slim: Record<string, Player> = {};
+  const FANTASY = new Set(["QB", "RB", "WR", "TE", "K", "DEF", "DL", "LB", "DB", "DE", "DT", "CB", "S"]);
   for (const [id, p] of Object.entries(all)) {
-    if (!p.position) continue;
+    if (!p.position || !FANTASY.has(p.position)) continue;
     slim[id] = {
       name: p.full_name ?? ([p.first_name, p.last_name].filter(Boolean).join(" ") || id),
       pos: p.position,
@@ -70,15 +71,18 @@ async function fetchSeason(leagueId: string, maxWeek: number): Promise<RawSeason
   return { league, users, rosters, matchups, winners: winners ?? [], losers: losers ?? [], transactions, tradedPicks, drafts: detailed, draftPicks };
 }
 
-/** A finished season never changes, so it is cached for a year. */
+/**
+ * Each season is its own remote cache entry (about 0.5 MB), well under Vercel Runtime Cache's 2 MB item limit
+ * however many seasons the league has. A finished season never changes, so it is kept for a year.
+ */
 export async function getPastSeason(leagueId: string): Promise<RawSeason> {
-  "use cache";
+  "use cache: remote";
   cacheLife("archive");
   return fetchSeason(leagueId, 18);
 }
 
 export async function getCurrentSeason(leagueId: string, week: number): Promise<RawSeason> {
-  "use cache";
+  "use cache: remote";
   cacheLife("season");
   return fetchSeason(leagueId, Math.min(18, Math.max(1, week)));
 }

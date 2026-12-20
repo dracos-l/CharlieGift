@@ -12,6 +12,11 @@ import { managerName } from "@/lib/stats/util";
 
 export const metadata: Metadata = { title: "Awards" };
 
+/** The current-season view is prebuilt; other seasons build on first visit. */
+export async function generateStaticParams() {
+  return [{ season: [] as string[] }];
+}
+
 export default function Page(props: PageProps<"/[league]/awards/[[...season]]">) {
   return <Suspense fallback={<Skeleton rows={3} />}><Awards {...props} /></Suspense>;
 }

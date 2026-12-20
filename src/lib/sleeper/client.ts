@@ -14,7 +14,14 @@ export async function sleeperFetch<T>(path: string): Promise<T> {
     return fixtureResponse(path) as T;
   }
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(BASE + path, { headers: { accept: "application/json" } });
+    let res: Response;
+    try {
+      // A slow Sleeper must not hang the page: give up after 10 s (and retry once).
+      res = await fetch(BASE + path, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(10_000) });
+    } catch (e) {
+      if (attempt === 0) continue;
+      throw new SleeperError(0, `${path} (${e instanceof Error ? e.name : "network error"})`);
+    }
     if (res.ok) {
       // Sleeper answers unknown ids with 200 + `null`.
       return (await res.json()) as T;

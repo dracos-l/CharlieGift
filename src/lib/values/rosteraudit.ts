@@ -39,8 +39,8 @@ async function load(): Promise<DynastyValues> {
   }
   try {
     const [v, p] = await Promise.all([
-      fetch("https://rosteraudit.com/wp-json/ra/v1/rankings/values?format_key=sf_ppr", { headers: UA }).then((r) => (r.ok ? r.json() : null)),
-      fetch("https://rosteraudit.com/wp-json/ra/v1/picks", { headers: UA }).then((r) => (r.ok ? r.json() : null)),
+      fetch("https://rosteraudit.com/wp-json/ra/v1/rankings/values?format_key=sf_ppr", { headers: UA, signal: AbortSignal.timeout(6_000) }).then((r) => (r.ok ? r.json() : null)),
+      fetch("https://rosteraudit.com/wp-json/ra/v1/picks", { headers: UA, signal: AbortSignal.timeout(6_000) }).then((r) => (r.ok ? r.json() : null)),
     ]);
     return parseValues(v, p);
   } catch {
@@ -51,7 +51,7 @@ async function load(): Promise<DynastyValues> {
 
 /** Refreshed at most once a day; RosterAudit's values move slowly. */
 export async function getDynastyValues(): Promise<DynastyValues> {
-  "use cache";
+  "use cache: remote";
   cacheLife("daily");
   return load();
 }

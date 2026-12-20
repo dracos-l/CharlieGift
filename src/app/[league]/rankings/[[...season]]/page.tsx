@@ -11,6 +11,11 @@ import type { Archive } from "@/lib/archive/types";
 
 export const metadata: Metadata = { title: "Power rankings" };
 
+/** The current-season view is prebuilt; other seasons build on first visit. */
+export async function generateStaticParams() {
+  return [{ season: [] as string[] }];
+}
+
 export default function Page(props: PageProps<"/[league]/rankings/[[...season]]">) {
   return (
     <Suspense fallback={<Skeleton rows={2} />}>

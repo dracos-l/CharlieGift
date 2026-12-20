@@ -8,10 +8,17 @@ import { loadLeague } from "@/lib/league";
 import { draftHitRate, highsAndLows, mostStarted, moveSummary, seasonCards } from "@/lib/stats/managers";
 import { leagueTrades, tradeLedger } from "@/lib/stats/trades";
 import { getDynastyValues, RA_ATTRIBUTION } from "@/lib/values/rosteraudit";
+import { getSiteContext } from "@/lib/archive/load";
 import { careerStandings } from "@/lib/stats/records";
 import { managerName, teamName } from "@/lib/stats/util";
 
 export const metadata: Metadata = { title: "Manager" };
+
+/** Charlie's own profile is prebuilt; other managers build on first visit. */
+export async function generateStaticParams() {
+  const ctx = await getSiteContext();
+  return [{ user: ctx.userId }];
+}
 
 export default function Page(props: PageProps<"/[league]/managers/[user]">) {
   return <Suspense fallback={<Skeleton rows={4} />}><Manager {...props} /></Suspense>;

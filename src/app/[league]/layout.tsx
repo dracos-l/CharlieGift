@@ -9,6 +9,12 @@ async function Switcher() {
   return <LeagueSwitcher leagues={ctx.leagues.map((l) => ({ id: l.league_id, name: l.name }))} />;
 }
 
+/** Prebuild the home league at deploy time, so its pages never wait on a cold cache. Other leagues build on first visit. */
+export async function generateStaticParams() {
+  const ctx = await getSiteContext();
+  return ctx.mainLeagueId ? [{ league: ctx.mainLeagueId }] : [];
+}
+
 export default function LeagueLayout({ children }: LayoutProps<"/[league]">) {
   return (
     <>
