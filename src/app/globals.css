@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Light palette from the v4 mock. Text pairs meet WCAG AA (4.5:1); accent fills meet 3:1. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-page: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-line: #e4e7ec;
+  --color-hairline: #eef0f3;
+  --color-control: #d0d5dd;
+  --color-ink: #101828;
+  --color-ink-2: #344054;
+  --color-muted: #5b6472;
+  --color-faint: #98a2b3;
+  --color-accent: var(--accent, #0f766e);
+  --color-accent-tint: color-mix(in srgb, var(--accent, #0f766e) 7%, transparent);
+  --color-negative: #b42318;
+  --color-trail: #ea580c;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
