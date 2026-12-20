@@ -148,22 +148,39 @@ function LuckChart({ rows, me, a, season }: { rows: StrengthRow[]; me: string; a
   const games = (r: StrengthRow) => r.wins + r.losses + r.ties;
   return (
     <Card label="Luck versus skill" className="flex flex-col gap-4 px-7 py-6">
-      <CardTitle sub="Above the line: more wins than their scoring deserved">Lucky or good?</CardTitle>
-      <div role="img" aria-label={`Actual win rate against all-play win rate for ${rows.length} teams`} className="relative mx-2 mt-2 mb-7 ml-8 h-72 border-b border-l border-control">
+      <CardTitle sub="Above the line: more wins than their scoring deserved. Hover or tap a dot for details.">Lucky or good?</CardTitle>
+      <div role="group" aria-label={`Actual win rate against all-play win rate for ${rows.length} teams`} className="relative mx-2 mt-2 mb-7 ml-8 h-72 border-b border-l border-control">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="absolute inset-0 h-full w-full">
           <line x1="0" y1="100" x2="100" y2="0" stroke="#c4cad3" strokeWidth="1" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
         </svg>
         {rows.map((r) => {
           const x = r.allPlayPct * 100, y = games(r) ? ((r.wins + r.ties / 2) / games(r)) * 100 : 0;
           const mine = r.userId === me;
+          // Flip the tooltip so it stays inside the chart near the right edge and the top.
+          const alignRight = x > 60, below = y > 75;
+          const label = `${teamName(a, r.userId, season)} (@${managerName(a, r.userId)}): ${record(r.wins, r.losses, r.ties)}, all-play ${record(r.allPlayWins, r.allPlayLosses)}, luck ${signed(r.luck)} wins`;
           return (
-            <div key={r.userId} title={`${teamName(a, r.userId, season)}: all-play ${f1(x)}%, actual ${f1(y)}%`}
-              className={`absolute -ml-[5px] -mb-[5px] rounded-full ${mine ? "size-3 bg-accent ring-2 ring-white" : "size-2.5 bg-faint"}`}
-              style={{ left: `${x}%`, bottom: `${y}%` }} />
+            <div key={r.userId} className="group absolute z-10 hover:z-30 focus-within:z-30" style={{ left: `${x}%`, bottom: `${y}%` }}>
+              <button type="button" aria-label={label}
+                className={`absolute -left-[11px] -bottom-[11px] flex size-[22px] cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
+                <span className={`rounded-full transition-transform group-hover:scale-125 ${mine ? "size-3 bg-accent ring-2 ring-white" : "size-2.5 bg-faint group-hover:bg-ink-2 group-focus-within:bg-ink-2"}`} />
+              </button>
+              <div role="tooltip" aria-hidden="true"
+                className={`pointer-events-none invisible absolute w-56 rounded-lg bg-ink px-3 py-2.5 text-left text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${alignRight ? "right-2" : "left-2"} ${below ? "top-3" : "bottom-3"}`}>
+                <div className="text-sm font-semibold">{teamName(a, r.userId, season)}</div>
+                <div className="text-white/70">@{managerName(a, r.userId)} · power rank {r.rank}</div>
+                <div className="mt-1.5 grid grid-cols-[1fr_auto] gap-x-3">
+                  <span className="text-white/70">Record</span><span className="text-right">{record(r.wins, r.losses, r.ties)} ({f1(y)}%)</span>
+                  <span className="text-white/70">All-play</span><span className="text-right">{record(r.allPlayWins, r.allPlayLosses)} ({f1(x)}%)</span>
+                  <span className="text-white/70">Luck</span><span className="text-right font-semibold">{signed(r.luck)} wins</span>
+                </div>
+                <div className="mt-1.5 text-white/70">{r.luck >= 1 ? "Won more than their scoring deserved" : r.luck <= -1 ? "Won less than their scoring deserved" : "Record about matches their scoring"}</div>
+              </div>
+            </div>
           );
         })}
         {rows.filter((r) => r.userId === me).map((r) => (
-          <span key="me" className="absolute mb-1.5 ml-2.5 text-xs font-semibold text-accent" style={{ left: `${r.allPlayPct * 100}%`, bottom: `${games(r) ? ((r.wins + r.ties / 2) / games(r)) * 100 : 0}%` }}>
+          <span key="me" aria-hidden className="pointer-events-none absolute mb-1.5 ml-2.5 text-xs font-semibold text-accent" style={{ left: `${r.allPlayPct * 100}%`, bottom: `${games(r) ? ((r.wins + r.ties / 2) / games(r)) * 100 : 0}%` }}>
             {managerName(a, r.userId)}
           </span>
         ))}
