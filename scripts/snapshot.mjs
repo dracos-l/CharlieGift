@@ -49,6 +49,8 @@ for (let n = 0; id && n < 10; n++) {
     if (m?.length) { matchups[week] = m; m.forEach((r) => (r.players ?? []).forEach((p) => playerIds.add(p))); }
     if (t?.length) transactions[week] = t;
   }
+  // The league's draft list omits slot_to_roster_id; the draft detail has it.
+  for (let i = 0; i < (drafts ?? []).length; i++) drafts[i] = { ...drafts[i], ...(await get(`/draft/${drafts[i].draft_id}`)) };
   const picks = {};
   for (const d of drafts ?? []) {
     picks[d.draft_id] = await get(`/draft/${d.draft_id}/picks`);
@@ -82,3 +84,14 @@ for (const pid of playerIds) {
 }
 await save(`${OUT}/players.json`, slim);
 console.log(`players: ${Object.keys(slim).length}`);
+
+// Dynasty trade values from RosterAudit (free, keyless; attribution required wherever values are shown).
+const UA = { "user-agent": "CharliesAlmanac/1.0 (+https://github.com/dracos-l/CharlieGift)" };
+for (const [name, url] of [
+  ["values", "https://rosteraudit.com/wp-json/ra/v1/rankings/values?format_key=sf_ppr"],
+  ["picks", "https://rosteraudit.com/wp-json/ra/v1/picks"],
+]) {
+  const res = await fetch(url, { headers: UA });
+  console.log(`rosteraudit ${name}: ${res.status}`);
+  if (res.ok) await save(`${OUT}/values/${name}.json`, await res.json());
+}
