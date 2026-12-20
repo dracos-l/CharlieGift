@@ -42,13 +42,13 @@ async function Rivalries({ params }: PageProps<"/[league]/rivalries">) {
 
       <Card label="Head-to-head grid" className="flex flex-col gap-4 px-7 py-6">
         <div className="overflow-x-auto">
-          <table className="min-w-[860px] w-full border-separate border-spacing-1 text-sm">
+          <table className="w-full min-w-[720px] border-separate border-spacing-1 text-sm">
             <thead>
               <tr>
-                <th className="w-32" />
+                <th className="sticky left-0 z-10 w-32 bg-surface" />
                 {order.map((id) => (
-                  <th key={id} scope="col" className={`max-w-0 truncate px-1 text-xs font-medium ${id === me ? "font-semibold text-accent" : "text-muted"}`} title={managerName(a, id)}>
-                    {managerName(a, id)}
+                  <th key={id} scope="col" className={`h-32 px-1 text-center align-bottom text-xs font-medium ${id === me ? "font-semibold text-accent" : "text-muted"}`}>
+                    <span className="inline-block max-h-32 rotate-180 overflow-hidden text-left whitespace-nowrap [writing-mode:vertical-rl]">{managerName(a, id)}</span>
                   </th>
                 ))}
               </tr>
@@ -56,7 +56,7 @@ async function Rivalries({ params }: PageProps<"/[league]/rivalries">) {
             <tbody>
               {order.map((row) => (
                 <tr key={row}>
-                  <th scope="row" className={`truncate pr-2 text-left font-normal ${row === me ? "font-semibold text-accent" : ""}`}>@{managerName(a, row)}</th>
+                  <th scope="row" title={`@${managerName(a, row)}`} className={`sticky left-0 z-10 max-w-32 truncate bg-surface pr-2 text-left font-normal sm:max-w-none ${row === me ? "font-semibold text-accent" : ""}`}>@{managerName(a, row)}</th>
                   {order.map((col) => {
                     if (row === col) return <td key={col} />;
                     const r = h[row]?.[col];
@@ -65,7 +65,7 @@ async function Rivalries({ params }: PageProps<"/[league]/rivalries">) {
                     const alpha = Math.min(0.5, 0.12 + Math.abs(d) * 0.5);
                     const bg = !games ? "transparent" : d > 0 ? `rgba(13,148,136,${alpha})` : d < 0 ? `rgba(234,88,12,${alpha})` : "#eef0f3";
                     return (
-                      <td key={col} className={`h-10 rounded-md text-center font-semibold ${row === me ? "outline outline-1 outline-ink/20" : ""}`} style={{ background: bg }}
+                      <td key={col} className={`h-10 rounded-md text-center font-semibold ${row === me ? "shadow-[inset_0_0_0_1px_rgba(16,24,40,0.25)]" : ""}`} style={{ background: bg }}
                         title={games ? `@${managerName(a, row)} vs @${managerName(a, col)}: ${record(r!.wins, r!.losses, r!.ties)}` : "Never played"}>
                         {games ? record(r!.wins, r!.losses, r!.ties) : <span className="text-faint">–</span>}
                       </td>

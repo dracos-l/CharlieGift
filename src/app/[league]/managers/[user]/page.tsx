@@ -55,7 +55,7 @@ async function Manager({ params }: PageProps<"/[league]/managers/[user]">) {
       <nav aria-label="Managers" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {career.filter((r) => r.active).map((r) => (
           <Link key={r.userId} href={`/${league}/managers/${r.userId}`} aria-current={r.userId === user ? "page" : undefined}
-            className={`shrink-0 rounded-full border px-3 py-2 text-sm ${r.userId === user ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2 hover:border-faint"}`}>
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm sm:min-h-9 ${r.userId === user ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2 hover:border-faint"}`}>
             @{managerName(a, r.userId)}
           </Link>
         ))}

@@ -21,7 +21,7 @@ export default function LeagueLayout({ children }: LayoutProps<"/[league]">) {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1040px] flex-col gap-4 px-6 pt-5 pb-0">
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/" className="mr-2 text-[17px] font-bold text-ink">{siteConfig.siteTitle}</Link>
+            <Link href="/" className="mr-2 inline-flex min-h-11 items-center text-[17px] font-bold text-ink">{siteConfig.siteTitle}</Link>
             <Suspense fallback={<div className="h-10 w-48 animate-pulse rounded-[10px] bg-line" />}>
               <Switcher />
             </Suspense>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Tip } from "@/components/tip";
+import { Popover, Tip } from "@/components/tip";
 import { SeasonPicker } from "@/components/season-picker";
 import { Card, CardTitle, Empty, PageTitle, Skeleton } from "@/components/ui";
 import { f1, record, signed } from "@/lib/format";
@@ -133,7 +133,7 @@ function MobileList({ rows, a, season, me }: { rows: StrengthRow[]; a: Archive; 
               <span className="font-semibold">{r.rank}</span>
               <div className="flex min-w-0 flex-col gap-1.5">
                 <div className="flex justify-between gap-2 text-[15px]">
-                  <span className={`truncate ${mine ? "font-semibold text-accent" : ""}`}>{teamName(a, r.userId, season)}</span>
+                  <span className={`line-clamp-2 leading-snug break-words ${mine ? "font-semibold text-accent" : ""}`}>{teamName(a, r.userId, season)}</span>
                   <span className="shrink-0 text-muted">{record(r.wins, r.losses, r.ties)}</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -162,26 +162,25 @@ function LuckChart({ rows, me, a, season }: { rows: StrengthRow[]; me: string; a
         {rows.map((r) => {
           const x = r.allPlayPct * 100, y = games(r) ? ((r.wins + r.ties / 2) / games(r)) * 100 : 0;
           const mine = r.userId === me;
-          // Flip the tooltip so it stays inside the chart near the right edge and the top.
-          const alignRight = x > 60, below = y > 75;
           const label = `${teamName(a, r.userId, season)} (@${managerName(a, r.userId)}): ${record(r.wins, r.losses, r.ties)}, all-play ${record(r.allPlayWins, r.allPlayLosses)}, luck ${signed(r.luck)} wins`;
           return (
-            <div key={r.userId} className="group absolute z-10 hover:z-30 focus-within:z-30" style={{ left: `${x}%`, bottom: `${y}%` }}>
-              <button type="button" aria-label={label}
-                className={`absolute -left-[11px] -bottom-[11px] flex size-[22px] cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
-                <span className={`rounded-full transition-transform group-hover:scale-125 ${mine ? "size-3 bg-accent ring-2 ring-white" : "size-2.5 bg-faint group-hover:bg-ink-2 group-focus-within:bg-ink-2"}`} />
-              </button>
-              <div role="tooltip" aria-hidden="true"
-                className={`pointer-events-none invisible absolute w-56 rounded-lg bg-ink px-3 py-2.5 text-left text-xs leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${alignRight ? "right-2" : "left-2"} ${below ? "top-3" : "bottom-3"}`}>
-                <div className="text-sm font-semibold">{teamName(a, r.userId, season)}</div>
-                <div className="text-white/70">@{managerName(a, r.userId)} · power rank {r.rank}</div>
-                <div className="mt-1.5 grid grid-cols-[1fr_auto] gap-x-3">
-                  <span className="text-white/70">Record</span><span className="text-right">{record(r.wins, r.losses, r.ties)} ({f1(y)}%)</span>
-                  <span className="text-white/70">All-play</span><span className="text-right">{record(r.allPlayWins, r.allPlayLosses)} ({f1(x)}%)</span>
-                  <span className="text-white/70">Luck</span><span className="text-right font-semibold">{signed(r.luck)} wins</span>
-                </div>
-                <div className="mt-1.5 text-white/70">{r.luck >= 1 ? "Won more than their scoring deserved" : r.luck <= -1 ? "Won less than their scoring deserved" : "Record about matches their scoring"}</div>
-              </div>
+            <div key={r.userId} className="absolute z-10" style={{ left: `${x}%`, bottom: `${y}%` }}>
+              <Popover label={label} width="w-56"
+                buttonClassName="absolute -left-[11px] -bottom-[11px] flex size-[22px] cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent [&:hover>span]:scale-125 [&:focus-visible>span]:scale-125"
+                content={
+                  <>
+                    <div className="text-sm font-semibold">{teamName(a, r.userId, season)}</div>
+                    <div className="text-white/70">@{managerName(a, r.userId)} · power rank {r.rank}</div>
+                    <div className="mt-1.5 grid grid-cols-[1fr_auto] gap-x-3">
+                      <span className="text-white/70">Record</span><span className="text-right">{record(r.wins, r.losses, r.ties)} ({f1(y)}%)</span>
+                      <span className="text-white/70">All-play</span><span className="text-right">{record(r.allPlayWins, r.allPlayLosses)} ({f1(x)}%)</span>
+                      <span className="text-white/70">Luck</span><span className="text-right font-semibold">{signed(r.luck)} wins</span>
+                    </div>
+                    <div className="mt-1.5 text-white/70">{r.luck >= 1 ? "Won more than their scoring deserved" : r.luck <= -1 ? "Won less than their scoring deserved" : "Record about matches their scoring"}</div>
+                  </>
+                }>
+                <span className={`rounded-full transition-transform ${mine ? "size-3 bg-accent ring-2 ring-white" : "size-2.5 bg-faint"}`} />
+              </Popover>
             </div>
           );
         })}

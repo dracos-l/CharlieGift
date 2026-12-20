@@ -54,7 +54,7 @@ async function Trades({ params, searchParams }: PageProps<"/[league]/trades">) {
               <tbody>
                 {ledger.map((r) => (
                   <tr key={r.id} className={`border-t border-hairline ${r.id === me ? "bg-accent-tint" : ""}`}>
-                    <td className="py-3 pl-3"><Link href={`/${league}/trades?manager=${r.id}`} className={`hover:underline ${r.id === me ? "font-semibold text-accent" : ""}`}>@{managerName(a, r.id)}</Link></td>
+                    <td className="py-1 pl-3"><Link href={`/${league}/trades?manager=${r.id}`} className={`inline-block py-2 hover:underline ${r.id === me ? "font-semibold text-accent" : ""}`}>@{managerName(a, r.id)}</Link></td>
                     <td className="py-3 text-right">{r.count}</td>
                     <td className="py-3 text-right">{r.wins}</td>
                     <td className={`py-3 text-right font-semibold ${r.value < 0 ? "text-negative" : ""}`}>{values.available ? signedInt(r.value) : "–"}</td>
@@ -68,10 +68,10 @@ async function Trades({ params, searchParams }: PageProps<"/[league]/trades">) {
       )}
 
       <nav aria-label="Filter by manager" className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-        <Link href={`/${league}/trades`} aria-current={!filter ? "page" : undefined} className={`shrink-0 rounded-full border px-3 py-2 text-sm ${!filter ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2"}`}>All {all.length}</Link>
+        <Link href={`/${league}/trades`} aria-current={!filter ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm sm:min-h-9 ${!filter ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2"}`}>All {all.length}</Link>
         {ledger.map((r) => (
           <Link key={r.id} href={`/${league}/trades?manager=${r.id}`} aria-current={filter === r.id ? "page" : undefined}
-            className={`shrink-0 rounded-full border px-3 py-2 text-sm ${filter === r.id ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2"}`}>
+            className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm sm:min-h-9 ${filter === r.id ? "border-accent bg-accent font-semibold text-white" : "border-control bg-surface text-ink-2"}`}>
             @{managerName(a, r.id)} {r.count}
           </Link>
         ))}
