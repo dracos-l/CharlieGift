@@ -1,0 +1,26 @@
+[
+ {
+  "season": "2026",
+  "league_id": "1365030780887138304",
+  "weeks": 18,
+  "status": "post_season"
+ },
+ {
+  "season": "2025",
+  "league_id": "1182820956710948864",
+  "weeks": 18,
+  "status": "complete"
+ },
+ {
+  "season": "2024",
+  "league_id": "1052679841939566592",
+  "weeks": 18,
+  "status": "complete"
+ },
+ {
+  "season": "2023",
+  "league_id": "969062628993638400",
+  "weeks": 18,
+  "status": "complete"
+ }
+]

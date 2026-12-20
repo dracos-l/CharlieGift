@@ -18,7 +18,7 @@ export type User = {
   avatar: string | null;
 };
 
-export type LeagueStatus = "pre_draft" | "drafting" | "in_season" | "complete";
+export type LeagueStatus = "pre_draft" | "drafting" | "in_season" | "post_season" | "complete";
 
 export type League = {
   league_id: string;

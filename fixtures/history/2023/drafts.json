@@ -1,0 +1,60 @@
+[
+ {
+  "created": 1685405044574,
+  "creators": [
+   "736690451171680256"
+  ],
+  "draft_id": "969062629886988288",
+  "draft_order": {
+   "608144165087297536": 8,
+   "734065553093828608": 3,
+   "736033577036271616": 10,
+   "736307944911650816": 2,
+   "736462046488555520": 11,
+   "736690451171680256": 1,
+   "737855159723511808": 9,
+   "768849876535615488": 7,
+   "869792851884711936": 5,
+   "869979596098031616": 4,
+   "969405841847730176": 12,
+   "969994072284798976": 6
+  },
+  "last_message_id": "1003479877791514624",
+  "last_message_time": 1693610755921,
+  "last_picked": 1693610755035,
+  "league_id": "969062628993638400",
+  "metadata": {
+   "description": "",
+   "name": "kicker dominance",
+   "scoring_type": "dynasty_2qb"
+  },
+  "season": "2023",
+  "season_type": "regular",
+  "settings": {
+   "alpha_sort": 0,
+   "autopause_enabled": 1,
+   "autopause_end_time": 810,
+   "autopause_start_time": 240,
+   "autostart": 0,
+   "cpu_autopick": 1,
+   "enforce_position_limits": 1,
+   "nomination_timer": 60,
+   "pick_timer": 7200,
+   "player_type": 0,
+   "reversal_round": 0,
+   "rounds": 26,
+   "slots_bn": 12,
+   "slots_flex": 2,
+   "slots_qb": 1,
+   "slots_rb": 2,
+   "slots_super_flex": 1,
+   "slots_te": 1,
+   "slots_wr": 3,
+   "teams": 12
+  },
+  "sport": "nfl",
+  "start_time": 1692653773399,
+  "status": "complete",
+  "type": "snake"
+ }
+]

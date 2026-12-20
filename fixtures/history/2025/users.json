@@ -1,0 +1,241 @@
+[
+ {
+  "avatar": "d672505a66b67fe606e6dec0b5ed9091",
+  "display_name": "1698ravens",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "mention_pn": "on",
+   "team_name": "Stroud Boys"
+  },
+  "settings": null,
+  "user_id": "608144165087297536"
+ },
+ {
+  "avatar": "e7af4deab0289b4f5505646424895246",
+  "display_name": "mitchberger106013",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "archived": "off",
+   "avatar": "https://sleepercdn.com/uploads/8f3745f9ff0a61cd24d744c095de7ac9.jpg",
+   "mention_pn": "on",
+   "team_name": "Younghoe's stubbed toes"
+  },
+  "settings": null,
+  "user_id": "734065553093828608"
+ },
+ {
+  "avatar": null,
+  "display_name": "VRM",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "avatar": "https://sleepercdn.com/uploads/da2fdd0240e96a0b842d8f6c7034d0fe.jpg",
+   "mention_pn": "on",
+   "team_name": "JSN"
+  },
+  "settings": null,
+  "user_id": "736033577036271616"
+ },
+ {
+  "avatar": "82aec8e811b839b8ec25d7b458afd57b",
+  "display_name": "grantm1",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "avatar": "https://sleepercdn.com/uploads/b6237542d4f71ed385e46eb2fe8cf616.jpg",
+   "league_report_pn": "off",
+   "mascot_message": "off",
+   "mention_pn": "on",
+   "player_like_pn": "off",
+   "player_nickname_update": "off",
+   "team_name": "Drake-o Meteor",
+   "team_name_update": "off",
+   "trade_block_pn": "off",
+   "transaction_commissioner": "off",
+   "transaction_free_agent": "off",
+   "transaction_trade": "off",
+   "transaction_waiver": "off",
+   "user_message_pn": "on"
+  },
+  "settings": null,
+  "user_id": "736307944911650816"
+ },
+ {
+  "avatar": "4f4090e5e9c3941414db40a871e3e909",
+  "display_name": "webby57",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "mention_pn": "on"
+  },
+  "settings": null,
+  "user_id": "736462046488555520"
+ },
+ {
+  "avatar": "095a7e28ec16c4d045c58f72a3a27805",
+  "display_name": "cndracos",
+  "is_bot": false,
+  "is_owner": true,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "avatar": "https://sleepercdn.com/uploads/3251110c8571a98018af3a2cafae3e05.jpg",
+   "mention_pn": "on",
+   "team_name": "ass"
+  },
+  "settings": null,
+  "user_id": "736690451171680256"
+ },
+ {
+  "avatar": "8d267cd17f1434fe27e7e3bf97da29b4",
+  "display_name": "greilly16",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "archived": "off",
+   "avatar": "https://sleepercdn.com/uploads/dcfe6ff8f0c1e81daf66898b03aa0001.jpg",
+   "mention_pn": "on",
+   "team_name": "Jamo’s Betslip"
+  },
+  "settings": null,
+  "user_id": "737855159723511808"
+ },
+ {
+  "avatar": "b3338675f635c2c1f42b469621d38ec6",
+  "display_name": "Logosuperman",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "avatar": "https://sleepercdn.com/uploads/7660577035b1e1a3d402b3955061ee53.jpg",
+   "league_report_pn": "on",
+   "mascot_message": "off",
+   "mention_pn": "on",
+   "player_like_pn": "off",
+   "player_nickname_update": "off",
+   "team_name": "Im going Tua kms",
+   "team_name_update": "off",
+   "trade_block_pn": "off",
+   "transaction_commissioner": "off",
+   "transaction_free_agent": "on",
+   "transaction_trade": "on",
+   "transaction_waiver": "off",
+   "user_message_pn": "on"
+  },
+  "settings": null,
+  "user_id": "768849876535615488"
+ },
+ {
+  "avatar": "82aec8e811b839b8ec25d7b458afd57b",
+  "display_name": "skims",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "mascot_message": "on",
+   "mention_pn": "on",
+   "player_like_pn": "on",
+   "player_nickname_update": "on",
+   "team_name": "Peenix Love",
+   "team_name_update": "on",
+   "trade_block_pn": "on",
+   "transaction_commissioner": "on",
+   "transaction_free_agent": "on",
+   "transaction_trade": "on",
+   "transaction_waiver": "on",
+   "user_message_pn": "on"
+  },
+  "settings": null,
+  "user_id": "850262940547387392"
+ },
+ {
+  "avatar": "d55d1f7075eda01948318de4af616075",
+  "display_name": "ahaskel",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "archived": "off",
+   "avatar": "https://sleepercdn.com/uploads/a5fbbfe1a530ec4acb1de73ca91a480b.jpg",
+   "mention_pn": "on",
+   "team_name": "Project 2029"
+  },
+  "settings": null,
+  "user_id": "869792851884711936"
+ },
+ {
+  "avatar": "f0edbf4278f53f9425db175073df6584",
+  "display_name": "grahamd0614",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "avatar": "https://sleepercdn.com/images/v3/avatars/avatar_default_aqua.webp",
+   "mascot_message": "off",
+   "mention_pn": "on",
+   "player_like_pn": "on",
+   "player_nickname_update": "off",
+   "team_name": "The 2007 Housing Bubble",
+   "team_name_update": "off",
+   "trade_block_pn": "on",
+   "transaction_commissioner": "on",
+   "transaction_free_agent": "off",
+   "transaction_trade": "on",
+   "transaction_waiver": "on",
+   "user_message_pn": "off"
+  },
+  "settings": null,
+  "user_id": "869979596098031616"
+ },
+ {
+  "avatar": "82aec8e811b839b8ec25d7b458afd57b",
+  "display_name": "erprets1",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "mention_pn": "on",
+   "team_name": "Peenix Love "
+  },
+  "settings": null,
+  "user_id": "969405841847730176"
+ },
+ {
+  "avatar": "f0edbf4278f53f9425db175073df6584",
+  "display_name": "blextron",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "mention_pn": "on",
+   "team_name": "The Sexy Blexies"
+  },
+  "settings": null,
+  "user_id": "969994072284798976"
+ }
+]

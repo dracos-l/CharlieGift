@@ -1,0 +1,61 @@
+[
+ {
+  "created": 1779811208516,
+  "creators": [
+   "736690451171680256"
+  ],
+  "draft_id": "1365030780908093440",
+  "draft_order": {
+   "608144165087297536": 8,
+   "734065553093828608": 5,
+   "736033577036271616": 12,
+   "736307944911650816": 6,
+   "736462046488555520": 1,
+   "736690451171680256": 10,
+   "737855159723511808": 11,
+   "768849876535615488": 2,
+   "869792851884711936": 3,
+   "869979596098031616": 9,
+   "969405841847730176": 4,
+   "969994072284798976": 7
+  },
+  "last_message_id": "1401349357508255744",
+  "last_message_time": 1788470231943,
+  "last_picked": 1788470231149,
+  "league_id": "1365030780887138304",
+  "metadata": {
+   "description": "",
+   "name": "kicker dominance",
+   "scoring_type": "dynasty_2qb",
+   "show_team_names": "0"
+  },
+  "season": "2026",
+  "season_type": "regular",
+  "settings": {
+   "alpha_sort": 0,
+   "autopause_enabled": 1,
+   "autopause_end_time": 810,
+   "autopause_start_time": 240,
+   "autostart": 0,
+   "cpu_autopick": 1,
+   "enforce_position_limits": 1,
+   "nomination_timer": 60,
+   "pick_timer": 14400,
+   "player_type": 1,
+   "reversal_round": 0,
+   "rounds": 4,
+   "slots_bn": 12,
+   "slots_flex": 2,
+   "slots_qb": 1,
+   "slots_rb": 2,
+   "slots_super_flex": 1,
+   "slots_te": 1,
+   "slots_wr": 3,
+   "teams": 12
+  },
+  "sport": "nfl",
+  "start_time": 1787619671764,
+  "status": "complete",
+  "type": "linear"
+ }
+]

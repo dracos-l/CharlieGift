@@ -1,0 +1,61 @@
+[
+ {
+  "created": 1736369001131,
+  "creators": [
+   "736690451171680256"
+  ],
+  "draft_id": "1182820956710948865",
+  "draft_order": {
+   "608144165087297536": 8,
+   "734065553093828608": 10,
+   "736033577036271616": 11,
+   "736307944911650816": 9,
+   "736462046488555520": 1,
+   "736690451171680256": 3,
+   "737855159723511808": 12,
+   "768849876535615488": 7,
+   "869792851884711936": 2,
+   "869979596098031616": 4,
+   "969405841847730176": 5,
+   "969994072284798976": 6
+  },
+  "last_message_id": "1267869824000737280",
+  "last_message_time": 1756646231225,
+  "last_picked": 1756646230119,
+  "league_id": "1182820956710948864",
+  "metadata": {
+   "description": "",
+   "name": "kicker dominance",
+   "scoring_type": "dynasty_2qb",
+   "show_team_names": "0"
+  },
+  "season": "2025",
+  "season_type": "regular",
+  "settings": {
+   "alpha_sort": 0,
+   "autopause_enabled": 0,
+   "autopause_end_time": 810,
+   "autopause_start_time": 240,
+   "autostart": 0,
+   "cpu_autopick": 1,
+   "enforce_position_limits": 1,
+   "nomination_timer": 60,
+   "pick_timer": 43200,
+   "player_type": 1,
+   "reversal_round": 0,
+   "rounds": 4,
+   "slots_bn": 12,
+   "slots_flex": 2,
+   "slots_qb": 1,
+   "slots_rb": 2,
+   "slots_super_flex": 1,
+   "slots_te": 1,
+   "slots_wr": 3,
+   "teams": 12
+  },
+  "sport": "nfl",
+  "start_time": 1755564592512,
+  "status": "complete",
+  "type": "linear"
+ }
+]

@@ -1,0 +1,228 @@
+[
+ {
+  "avatar": "d672505a66b67fe606e6dec0b5ed9091",
+  "display_name": "1698ravens",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "mention_pn": "on",
+   "team_name": "Stroud Boys"
+  },
+  "settings": null,
+  "user_id": "608144165087297536"
+ },
+ {
+  "avatar": "e7af4deab0289b4f5505646424895246",
+  "display_name": "mitchberger106013",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "archived": "off",
+   "avatar": "https://sleepercdn.com/uploads/7f2da1ea8b393b51b87ee361590edb87.jpg",
+   "mention_pn": "on",
+   "team_name": "Younghoe's young hoes"
+  },
+  "settings": null,
+  "user_id": "734065553093828608"
+ },
+ {
+  "avatar": null,
+  "display_name": "VRM",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "avatar": "https://sleepercdn.com/uploads/da2fdd0240e96a0b842d8f6c7034d0fe.jpg",
+   "mention_pn": "on",
+   "team_name": "GG Griffin"
+  },
+  "settings": null,
+  "user_id": "736033577036271616"
+ },
+ {
+  "avatar": "82aec8e811b839b8ec25d7b458afd57b",
+  "display_name": "grantm1",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "off",
+   "avatar": "https://sleepercdn.com/uploads/4b7e7d9777b73b8734288db867892eb7",
+   "league_report_pn": "off",
+   "mascot_message": "off",
+   "mention_pn": "on",
+   "player_like_pn": "off",
+   "player_nickname_update": "off",
+   "team_name": "Allen Thee Stallion",
+   "team_name_update": "off",
+   "trade_block_pn": "off",
+   "transaction_commissioner": "off",
+   "transaction_free_agent": "off",
+   "transaction_trade": "off",
+   "transaction_waiver": "off",
+   "user_message_pn": "on"
+  },
+  "settings": null,
+  "user_id": "736307944911650816"
+ },
+ {
+  "avatar": "4f4090e5e9c3941414db40a871e3e909",
+  "display_name": "webby57",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "mention_pn": "on"
+  },
+  "settings": null,
+  "user_id": "736462046488555520"
+ },
+ {
+  "avatar": null,
+  "display_name": "cndracos",
+  "is_bot": false,
+  "is_owner": true,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "avatar": "https://sleepercdn.com/uploads/3251110c8571a98018af3a2cafae3e05.jpg",
+   "mention_pn": "on",
+   "team_name": "ass"
+  },
+  "settings": null,
+  "user_id": "736690451171680256"
+ },
+ {
+  "avatar": "8d267cd17f1434fe27e7e3bf97da29b4",
+  "display_name": "greilly16",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "archived": "off",
+   "avatar": "https://sleepercdn.com/uploads/dcfe6ff8f0c1e81daf66898b03aa0001.jpg",
+   "mention_pn": "on",
+   "team_name": "Jamo’s Betslip"
+  },
+  "settings": null,
+  "user_id": "737855159723511808"
+ },
+ {
+  "avatar": "b3338675f635c2c1f42b469621d38ec6",
+  "display_name": "Logosuperman",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "avatar": "https://sleepercdn.com/uploads/fb15009e706310a7c1091e7814f0fd1c.jpg",
+   "mention_pn": "on",
+   "team_name": "No RB (heating up)"
+  },
+  "settings": null,
+  "user_id": "768849876535615488"
+ },
+ {
+  "avatar": "82aec8e811b839b8ec25d7b458afd57b",
+  "display_name": "skims",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "mascot_message": "on",
+   "mention_pn": "on",
+   "player_like_pn": "on",
+   "player_nickname_update": "on",
+   "team_name_update": "on",
+   "trade_block_pn": "on",
+   "transaction_commissioner": "on",
+   "transaction_free_agent": "on",
+   "transaction_trade": "on",
+   "transaction_waiver": "on",
+   "user_message_pn": "on"
+  },
+  "settings": null,
+  "user_id": "850262940547387392"
+ },
+ {
+  "avatar": "b3338675f635c2c1f42b469621d38ec6",
+  "display_name": "ahaskel",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "avatar": "https://sleepercdn.com/uploads/18c57f6d58117933896d9e9259f9d740.jpg",
+   "mention_pn": "on",
+   "team_name": "Sunday Terribles"
+  },
+  "settings": null,
+  "user_id": "869792851884711936"
+ },
+ {
+  "avatar": "f0edbf4278f53f9425db175073df6584",
+  "display_name": "grahamd0614",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "avatar": "https://sleepercdn.com/uploads/d14fb0f05507fa5f37b4a0f97fa6d40a.jpg",
+   "mascot_message": "off",
+   "mention_pn": "on",
+   "player_like_pn": "on",
+   "player_nickname_update": "off",
+   "team_name": "Work in Progress",
+   "team_name_update": "off",
+   "trade_block_pn": "on",
+   "transaction_commissioner": "on",
+   "transaction_free_agent": "off",
+   "transaction_trade": "on",
+   "transaction_waiver": "on",
+   "user_message_pn": "off"
+  },
+  "settings": null,
+  "user_id": "869979596098031616"
+ },
+ {
+  "avatar": "82aec8e811b839b8ec25d7b458afd57b",
+  "display_name": "erprets1",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "mention_pn": "on",
+   "team_name": "Schlob on my dobbs"
+  },
+  "settings": null,
+  "user_id": "969405841847730176"
+ },
+ {
+  "avatar": "f0edbf4278f53f9425db175073df6584",
+  "display_name": "blextron",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1052679841939566592",
+  "metadata": {
+   "allow_pn": "on",
+   "allow_sms": "on",
+   "mention_pn": "on",
+   "team_name": "The Sexy Blexies"
+  },
+  "settings": null,
+  "user_id": "969994072284798976"
+ }
+]
